@@ -1,3 +1,4 @@
+import math
 import time
 import cv2
 import mediapipe as mp
@@ -37,7 +38,11 @@ while True:
         ear = lm[mp_pose.PoseLandmark.LEFT_EAR]
         l_sh = lm[mp_pose.PoseLandmark.LEFT_SHOULDER]
         r_sh = lm[mp_pose.PoseLandmark.RIGHT_SHOULDER]
-        bad = abs(ear.x - l_sh.x) > 0.12 or abs(l_sh.y - r_sh.y) > 0.06
+        dx = abs(ear.x - l_sh.x)
+        dy = l_sh.y - ear.y                      # positive when the ear is above the shoulder
+        neck_angle = math.degrees(math.atan2(dx, dy)) if dy > 0 else 90
+        tilt = abs(l_sh.y - r_sh.y)
+        bad = neck_angle > 25 or tilt > 0.06
 
         if bad:
             status, color = "Bad posture", (0, 0, 255)
