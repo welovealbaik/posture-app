@@ -48,7 +48,7 @@ while True:
             status, color = "Bad posture", (0, 0, 255)
             bad_since = bad_since or now
             if now - bad_since > BAD_SECONDS and now - last_alert > 60:
-                notify("Posture", "Sit up straight!")
+                notify("Posture", "Sit up straight blacky!")
                 last_alert = now
         else:
             status, color = "Good posture", (0, 200, 0)
